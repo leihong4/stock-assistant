@@ -1,0 +1,30 @@
+# 本地运行数据（不入库）
+/db/
+/data/
+/outputs/
+/memory/
+
+# 个人配置（用 config/groups.example.yaml 复制生成）
+/config/groups.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 构建产物
+/build/
+/dist/
+*.spec
+*.lnk
+
+# 日志 / 临时文件 / 编辑器 / 系统文件
+*.log
+_tmp_*
+.env
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

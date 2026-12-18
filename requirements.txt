@@ -1,0 +1,13 @@
+# 运行时依赖（Python 3.10+；作者本机验证环境：Python 3.13.9 / Windows）
+pandas>=2.0
+numpy>=1.26
+duckdb>=1.1
+requests>=2.31
+curl_cffi>=0.7
+PyYAML>=6.0
+matplotlib>=3.8
+psutil>=5.9
+pywebview>=5.0
+
+# 可选：仅 scripts/fetch_seats.py、scripts/fetch_industry_sw.py 需要
+# akshare>=1.20

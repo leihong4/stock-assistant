@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="短线助手系统架构图">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .t { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 28px; font-weight: 700; fill: #e2e8f0; }
+      .sub { font-size: 14px; fill: #94a3b8; }
+      .box { fill: #172033; stroke: #334155; stroke-width: 2; }
+      .box-accent { fill: #14243b; stroke: #3b82f6; stroke-width: 2; }
+      .box-green { fill: #132a24; stroke: #22c55e; stroke-width: 2; }
+      .h { font-size: 17px; font-weight: 700; fill: #f1f5f9; }
+      .p { font-size: 13px; fill: #cbd5e1; }
+      .small { font-size: 12px; fill: #94a3b8; }
+      .line { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="720" rx="18" fill="#0b1220"/>
+  <text x="60" y="62" class="t title">短线助手 · 系统架构（v0.3）</text>
+  <text x="60" y="92" class="t sub">个人 A 股短线研究工作台 ｜ 数据 → 信号 → 复盘 的本地闭环</text>
+  <text x="1140" y="62" text-anchor="end" class="t small">2026-12 · AI 辅助开发</text>
+
+  <!-- Data sources -->
+  <rect x="400" y="122" width="400" height="64" rx="12" class="box"/>
+  <text x="600" y="149" text-anchor="middle" class="t h">公开行情接口</text>
+  <text x="600" y="170" text-anchor="middle" class="t p">腾讯 / 新浪 / 东财 / 同花顺</text>
+  <line x1="600" y1="186" x2="600" y2="222" class="line"/>
+
+  <!-- Feed -->
+  <rect x="400" y="224" width="400" height="64" rx="12" class="box"/>
+  <text x="600" y="251" text-anchor="middle" class="t h">scripts/feed.py · 统一数据层</text>
+  <text x="600" y="272" text-anchor="middle" class="t p">限流 · 重试 · 多源切换 · 缓存</text>
+  <line x1="600" y1="288" x2="600" y2="326" class="line"/>
+
+  <!-- DuckDB -->
+  <rect x="360" y="328" width="480" height="76" rx="12" class="box"/>
+  <text x="600" y="357" text-anchor="middle" class="t h">DuckDB 本地库（单文件）</text>
+  <text x="600" y="380" text-anchor="middle" class="t p">行情 / 涨跌停 / 龙虎榜 / 题材 / 特征 / 信号</text>
+
+  <!-- Parquet -->
+  <rect x="892" y="338" width="228" height="58" rx="12" class="box"/>
+  <text x="1006" y="362" text-anchor="middle" class="t h" font-size="15">Parquet 冷备</text>
+  <text x="1006" y="382" text-anchor="middle" class="t small">缓存 / 导出 / 交换</text>
+  <line x1="840" y1="366" x2="888" y2="366" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Arrows to two pipelines -->
+  <line x1="480" y1="404" x2="360" y2="478" class="line"/>
+  <line x1="720" y1="404" x2="840" y2="478" class="line"/>
+
+  <!-- Daily pipeline -->
+  <rect x="120" y="480" width="450" height="112" rx="12" class="box-accent"/>
+  <text x="345" y="508" text-anchor="middle" class="t h">收盘流水线 · scripts/daily.py</text>
+  <text x="345" y="534" text-anchor="middle" class="t p">ETL → 涨跌停推导 → 特征 → 健康闸门</text>
+  <text x="345" y="556" text-anchor="middle" class="t p">→ A–I 九类扫描 → 复盘 / 规则检查</text>
+
+  <!-- Intraday engine -->
+  <rect x="630" y="480" width="450" height="112" rx="12" class="box-green"/>
+  <text x="855" y="508" text-anchor="middle" class="t h">盘中引擎 · scripts/signal_engine.py</text>
+  <text x="855" y="534" text-anchor="middle" class="t p">30 秒状态机 WATCH / NEAR / BUY / ZT</text>
+  <text x="855" y="556" text-anchor="middle" class="t p">/ WEAK / FAIL / TP / SL · 时段名额 · 补扫</text>
+
+  <!-- Arrows from pipelines to outputs -->
+  <line x1="345" y1="592" x2="345" y2="638" class="line"/>
+  <line x1="855" y1="592" x2="855" y2="638" class="line"/>
+
+  <!-- Web -->
+  <rect x="120" y="640" width="450" height="58" rx="12" class="box"/>
+  <text x="345" y="664" text-anchor="middle" class="t h" font-size="15">本地 Web 看板 · app/server.py</text>
+  <text x="345" y="685" text-anchor="middle" class="t p">荐股 / 盘中 / 跟踪 / 规则 · 只读数据库</text>
+
+  <!-- Review loop -->
+  <rect x="630" y="640" width="450" height="58" rx="12" class="box"/>
+  <text x="855" y="664" text-anchor="middle" class="t h" font-size="15">复盘闭环</text>
+  <text x="855" y="685" text-anchor="middle" class="t p">signals → T+1 / T+3 / T+5 → 规则版本</text>
+
+  <!-- Side notes -->
+  <text x="60" y="200" class="t small">本地实测（2026-12）</text>
+  <text x="60" y="222" class="t small">约 573 万行日线</text>
+  <text x="60" y="242" class="t small">5,900+ 标的</text>
+  <text x="60" y="430" class="t small">质量机制</text>
+  <text x="60" y="452" class="t small">数据健康闸门</text>
+  <text x="60" y="472" class="t small">冒烟体检 / 变更记录</text>
+</svg>
